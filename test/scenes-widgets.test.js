@@ -171,7 +171,7 @@ test('a carrier 17TRACK cannot tell: said on the card, chosen with Edit', async 
   const refused = await card();
   assert.deepEqual(
     [refused.badge.text, refused.subtitle],
-    ['Non reconnu', 'Transporteur non reconnu : choisissez-le avec « Modifier »'],
+    ['Non reconnu', 'Transporteur inconnu : voir « Modifier »'],
   );
   w.api.seventeen.undetected.delete(number);
   await w.fake.widgetAction('parcels', CHOOSE_ACTION, {}, { values: { parcel: number } });

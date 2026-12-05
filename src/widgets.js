@@ -281,7 +281,8 @@ export function cardOf(tracker, parcel, language) {
   if (parcel.carrierUnknown && !parcel.lastEvent) {
     // 17TRACK refused it, the integration tries again only 24 h later.
     item.badge = { text: 'Non reconnu', color: WIDGET_COLORS.WARNING };
-    item.subtitle = 'Transporteur non reconnu : choisissez-le avec « Modifier »';
+    // One line, cut with "…" when too long: short enough for a narrow widget.
+    item.subtitle = 'Transporteur inconnu : voir « Modifier »';
   }
   return item;
 }
@@ -368,9 +369,7 @@ export const WIDGETS = {
       }
       if (!values) {
         // A core older than 5.2 runs the button without its form.
-        return frOnly(
-          "Ce formulaire demande Gladys 5.2 ou plus : utilisez l'action « Suivre un colis ».",
-        );
+        return frOnly('Ce formulaire demande Gladys 5.2 ou plus.');
       }
       return handlers[actionKey]();
     },

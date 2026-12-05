@@ -229,8 +229,6 @@ export const MESSAGES = {
     invalidNumber: ({ value }) =>
       `"${value}" is not a tracking number (8 to 40 letters and digits, one digit at least).`,
     tooMany: ({ max }) => `${max} parcels are tracked already: remove one first.`,
-    added: ({ name, status }) => `${name} is tracked. Status: ${status}.`,
-    renamed: ({ name }) => `Parcel renamed ${name}.`,
     notTracked: ({ value }) => `No tracked parcel has the name or number "${value}".`,
     removed: ({ name }) => `${name} is no longer tracked.`,
     noKey: 'No API key yet: the parcel will be read once you enter one.',
@@ -245,8 +243,6 @@ export const MESSAGES = {
     invalidNumber: ({ value }) =>
       `« ${value} » n'est pas un numéro de suivi (8 à 40 lettres et chiffres, dont un chiffre au moins).`,
     tooMany: ({ max }) => `${max} colis sont déjà suivis : retirez-en un d'abord.`,
-    added: ({ name, status }) => `${name} est suivi. Statut : ${status}.`,
-    renamed: ({ name }) => `Colis renommé ${name}.`,
     notTracked: ({ value }) => `Aucun colis suivi ne porte le nom ou le numéro « ${value} ».`,
     removed: ({ name }) => `${name} n'est plus suivi.`,
     noKey: "Pas encore de clé d'API : le colis sera lu dès que vous en saisirez une.",
@@ -262,8 +258,6 @@ export const MESSAGES = {
     invalidNumber: ({ value }) =>
       `„${value}“ ist keine Sendungsnummer (8 bis 40 Buchstaben und Ziffern, mindestens eine Ziffer).`,
     tooMany: ({ max }) => `Es werden schon ${max} Sendungen verfolgt: Entferne zuerst eine.`,
-    added: ({ name, status }) => `${name} wird verfolgt. Status: ${status}.`,
-    renamed: ({ name }) => `Sendung in ${name} umbenannt.`,
     notTracked: ({ value }) => `Keine verfolgte Sendung hat den Namen oder die Nummer „${value}“.`,
     removed: ({ name }) => `${name} wird nicht mehr verfolgt.`,
     noKey: 'Noch kein API-Schlüssel: Die Sendung wird gelesen, sobald du einen eingibst.',
@@ -279,8 +273,6 @@ export const MESSAGES = {
     invalidNumber: ({ value }) =>
       `«${value}» no es un número de seguimiento (de 8 a 40 letras y cifras, al menos una cifra).`,
     tooMany: ({ max }) => `Ya se siguen ${max} paquetes: quite uno primero.`,
-    added: ({ name, status }) => `${name} está en seguimiento. Estado: ${status}.`,
-    renamed: ({ name }) => `Paquete renombrado ${name}.`,
     notTracked: ({ value }) =>
       `Ningún paquete en seguimiento tiene el nombre o el número «${value}».`,
     removed: ({ name }) => `${name} ya no está en seguimiento.`,
@@ -301,12 +293,6 @@ export const WIDGET_TEXT = {
   delivered_on: { en: 'Delivered', fr: 'Livré le', de: 'Zugestellt', es: 'Entregado' },
   history: { en: 'History', fr: 'Historique', de: 'Verlauf', es: 'Historial' },
   link: { en: 'Tracking page', fr: 'Page de suivi', de: 'Verfolgungsseite', es: 'Seguimiento' },
-  empty: {
-    en: 'No parcel tracked. Add one with the "Track a parcel" action of the configuration or of a scene.',
-    fr: "Aucun colis suivi. Ajoutez-en un avec l'action « Suivre un colis » de la configuration ou d'une scène.",
-    de: 'Keine Sendung verfolgt. Füge eine mit der Aktion „Sendung verfolgen“ der Konfiguration oder einer Szene hinzu.',
-    es: 'Ningún paquete en seguimiento. Añada uno con la acción «Seguir un paquete» de la configuración o de una escena.',
-  },
   more: {
     en: '+ {count} more parcels',
     fr: '+ {count} autres colis',

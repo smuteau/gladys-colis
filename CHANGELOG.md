@@ -41,6 +41,11 @@ the notes of the version's GitHub Release.
   problems, out for delivery, in transit, announced and delivered, and sums up the parcels it cannot show.
 - Gladys 5.2.0 or later (widget forms).
 
+### Removed
+
+- The "Track a parcel" and "Stop tracking a parcel" actions of the configuration page: the widget's "Add" and
+  "Edit" buttons do it. The scene actions of the same names stay, and "Read the parcels now" too.
+
 ## [1.0.1] - 2026-10-15
 
 ### Added

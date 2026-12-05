@@ -12,7 +12,9 @@ import { MAX_PARCELS } from '../src/device.js';
 import { CONNECTION } from '../src/texts.js';
 import { DHL_DAILY_BUDGET, HEARTBEAT_MS, TICK_MS } from '../src/tracker.js';
 import {
+  add,
   after,
+  answerOf,
   createApi,
   createClock,
   createDevice,
@@ -63,9 +65,9 @@ test('a DHL-shaped number DHL does not know goes to 17TRACK', async (t) => {
 test('DHL alone: a number DHL does not know yet is asked again every 2 hours', async (t) => {
   const w = await world(t, { config: { seventeentrack_key: '' } });
   const number = '00340434000000000099';
-  const ack = await track(w, number);
+  const ack = await add(w, number);
   assert.equal(parcel(w, number).status, 'not_found');
-  assert.doesNotMatch(ack.data.message.en, /No source can read/);
+  assert.doesNotMatch(answerOf(ack), /Aucune source ne sait lire/);
   await after(w, HOUR);
   assert.equal(w.api.dhlReads(number), 1);
   await after(w, HOUR);
@@ -78,9 +80,9 @@ test('DHL alone: a number DHL does not know yet is asked again every 2 hours', a
 
 test('DHL alone: any number is asked, and the answer suggests a 17TRACK key', async (t) => {
   const w = await world(t, { config: { seventeentrack_key: '' } });
-  const ack = await track(w, NUMBERS.inTransit);
+  const ack = await add(w, NUMBERS.inTransit);
   assert.equal(w.api.dhlReads(NUMBERS.inTransit), 1);
-  assert.match(ack.data.message.en, /No source can read this number/);
+  assert.match(answerOf(ack), /Aucune source ne sait lire ce numéro/);
 });
 
 test('a parcel 17TRACK says DHL carries moves to the DHL API', async (t) => {
@@ -382,8 +384,8 @@ test('both keys refused: the connection badge says so', async (t) => {
 
 test('no key: nothing is read, the badge asks for one', async (t) => {
   const w = await world(t, { config: { dhl_key: '', seventeentrack_key: '' } });
-  const ack = await track(w, NUMBERS.inTransit);
-  assert.match(ack.data.message.en, /No API key yet/);
+  const ack = await add(w, NUMBERS.inTransit);
+  assert.match(answerOf(ack), /Pas encore de clé d'API/);
   assert.equal(w.api.requests.length, 0);
   assert.deepEqual(w.fake.connectionStatus, { connected: false, message: CONNECTION.noKey });
 });
@@ -428,22 +430,21 @@ test('track renames a parcel already tracked, untrack removes it from 17TRACK to
   const w = await world(t, { config: { dhl_key: '' } });
   await track(w, NUMBERS.inTransit);
   const renamed = await track(w, 'rr 1234-5678 5cn', 'Lamp');
-  assert.match(renamed.data.message.en, /renamed Lamp/);
+  assert.deepEqual([renamed.data.outputs.name, renamed.data.outputs.added], ['Lamp', 0]);
   assert.equal(w.tracker.parcels.size, 1);
-  const removed = await w.fake.action('untrack_parcel', { parcel: 'lamp' });
-  assert.match(removed.data.message.fr, /Lamp n'est plus suivi/);
+  const removed = await w.fake.sceneAction('untrack_parcel', { parcel: 'lamp' });
+  assert.deepEqual(removed.data.outputs, { removed: 1, name: 'Lamp' });
   assert.equal(w.tracker.parcels.size, 0);
   assert.equal(w.api.seventeenCalls('deletetrack', NUMBERS.inTransit), 1);
-  const unknown = await w.fake.action('untrack_parcel', { parcel: 'nothing' });
-  assert.equal(unknown.success, true);
-  assert.match(unknown.data.message.en, /No tracked parcel/);
+  const unknown = await w.fake.sceneAction('untrack_parcel', { parcel: 'nothing' });
+  assert.deepEqual(unknown.data.outputs, { removed: 0, name: '' });
 });
 
 test('an invalid number is answered, not thrown', async (t) => {
   const w = await world(t);
-  const ack = await track(w, 'hello');
+  const ack = await add(w, 'hello');
   assert.equal(ack.success, true);
-  assert.match(ack.data.message.de, /ist keine Sendungsnummer/);
+  assert.match(answerOf(ack), /« hello » n'est pas un numéro de suivi/);
   assert.equal(w.tracker.parcels.size, 0);
 });
 
@@ -452,8 +453,8 @@ test(`${MAX_PARCELS} parcels at most`, async (t) => {
   for (let i = 0; i < MAX_PARCELS; i += 1) {
     await track(w, `XX${String(i).padStart(9, '0')}YY`);
   }
-  const ack = await track(w, 'XX999999999YY');
-  assert.match(ack.data.message.en, /remove one first/);
+  const ack = await add(w, 'XX999999999YY');
+  assert.match(answerOf(ack), /retirez-en un d'abord/);
 });
 
 test('"Read the parcels now" reads everything and reports the quotas', async (t) => {

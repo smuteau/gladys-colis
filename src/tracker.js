@@ -1070,7 +1070,21 @@ export class Tracker {
     const { parcel } = await this.track(values.number, values.name, { carrierKey, postalCode });
     this.forgetEditing(); // another action sent: "Edit <name>" leaves, like after an edit
     const status = STATUS_LABELS.fr[parcel.status] ?? STATUS_LABELS.fr.pending;
-    return `${parcel.name} ajouté (${status.toLowerCase()}).`;
+    const hint = this.addHint(parcel);
+    const added = `${parcel.name} ajouté (${status.toLowerCase()}).`;
+    return hint ? `${added} ${MESSAGES.fr[hint]}` : added;
+  }
+
+  /** What keeps a parcel just added from being read: no key, or no source for it. */
+  addHint(parcel) {
+    if (!this.keyOf(SOURCES.DHL) && !this.keyOf(SOURCES.SEVENTEEN)) {
+      return 'noKey';
+    }
+    const noSource =
+      !this.keyOf(SOURCES.SEVENTEEN) &&
+      parcel.status === 'not_found' &&
+      !looksLikeDhl(parcel.number);
+    return noSource ? 'noSource' : null;
   }
 
   /**
@@ -1146,7 +1160,12 @@ export class Tracker {
     if (this.editing?.number === values.parcel) {
       this.forgetEditing();
     }
-    return this.untrackAction({ parcel: values.parcel });
+    const parcel = await this.untrack(values.parcel);
+    if (!parcel) {
+      const value = cleanText(String(values.parcel ?? ''), 40);
+      throw new UserError(inAllLanguages((l) => MESSAGES[l].notTracked({ value })));
+    }
+    return inAllLanguages((l) => MESSAGES[l].removed({ name: parcel.name }));
   }
 
   forgetEditing() {
@@ -1193,46 +1212,6 @@ export class Tracker {
     this.save();
     this.refreshWidget();
     await this.publishStates();
-  }
-
-  /** Configuration action "Track a parcel". */
-  async trackAction(fields = {}) {
-    const { parcel, isNew } = await this.track(fields.number, fields.name);
-    if (!isNew) {
-      if (cleanName(fields.name)) {
-        return inAllLanguages((l) => MESSAGES[l].renamed({ name: parcel.name }));
-      }
-      return inAllLanguages((l) =>
-        MESSAGES[l].added({ name: parcel.name, status: STATUS_LABELS[l][parcel.status] }),
-      );
-    }
-    const hasKey = this.keyOf(SOURCES.DHL) || this.keyOf(SOURCES.SEVENTEEN);
-    const noSource =
-      hasKey &&
-      !this.keyOf(SOURCES.SEVENTEEN) &&
-      parcel.status === 'not_found' &&
-      !looksLikeDhl(parcel.number);
-    return inAllLanguages((l) => {
-      const parts = [
-        MESSAGES[l].added({ name: parcel.name, status: STATUS_LABELS[l][parcel.status] }),
-      ];
-      if (!hasKey) {
-        parts.push(MESSAGES[l].noKey);
-      } else if (noSource) {
-        parts.push(MESSAGES[l].noSource);
-      }
-      return parts.join(' ');
-    });
-  }
-
-  /** Configuration action "Stop tracking a parcel". */
-  async untrackAction(fields = {}) {
-    const parcel = await this.untrack(fields.parcel);
-    if (!parcel) {
-      const value = cleanText(String(fields.parcel ?? ''), 40);
-      throw new UserError(inAllLanguages((l) => MESSAGES[l].notTracked({ value })));
-    }
-    return inAllLanguages((l) => MESSAGES[l].removed({ name: parcel.name }));
   }
 
   /** Configuration action "Read the parcels now": ignores the intervals, once. */

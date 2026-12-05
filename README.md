@@ -29,15 +29,14 @@ the official La Poste API.
 
 ## Requirements
 
-- Gladys 5.1.0 or later.
+- Gladys 5.2.0 or later.
 - A free 17TRACK key ([api.17track.net](https://api.17track.net/en)), a free DHL key
   ([developer.dhl.com](https://developer.dhl.com/), "Shipment Tracking - Unified"), or both.
 
 ## Installation
 
 In Gladys, **Integrations → Install from GitHub**, address `https://github.com/guim31/gladys-colis`. Enter your
-key(s) in the configuration, use the **Track a parcel** action, then create the parcel's device in the **Discover**
-tab. The full guide: [English](docs/en.md), [français](docs/fr.md), [Deutsch](docs/de.md), [español](docs/es.md).
+key(s) in the configuration, add the "My parcels" widget to a dashboard and add your parcels with its **Add** button. The full guide: [English](docs/en.md), [français](docs/fr.md), [Deutsch](docs/de.md), [español](docs/es.md).
 
 ## How it works
 

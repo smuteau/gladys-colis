@@ -204,12 +204,12 @@ test('the guard catches a missing language, an empty text and the polite German 
     [],
   );
   const forgotten = structuredClone(manifest);
-  delete forgotten.actions[0].fields[0].placeholder.de;
+  delete forgotten.scene_actions[0].fields[0].placeholder.de;
   const found = manifestTexts(forgotten).flatMap(({ path, value, max }) =>
     problems(value, path, max),
   );
   assert.deepEqual(found, [
-    'manifest.actions[0].fields[0].placeholder has [en,fr,es], expected exactly [en,fr,de,es]',
+    'manifest.scene_actions[0].fields[0].placeholder has [en,fr,es], expected exactly [en,fr,de,es]',
   ]);
 });
 
