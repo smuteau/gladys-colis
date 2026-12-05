@@ -27,6 +27,11 @@ the notes of the version's GitHub Release.
 
 ### Changed
 
+- One "Parcels" device (« Colis ») with four counters (on the way, out for delivery, to pick up, problems)
+  replaces the device per parcel: nothing to delete by hand any more. The devices of earlier versions stay in
+  Gladys without new states: delete them from the Devices page.
+- The scene triggers lose their "Parcel" filter (it listed the devices of the parcels): a scene that used it
+  now runs for every parcel; its variables still give the parcel's name and number.
 - A tracking number typed in a form or an action needs one digit, no longer five: Geodis numbers have
   three. A number found in a text (a mail subject) still needs five.
 - 10 parcels tracked at most (the oldest delivered one makes room); the widget lists "to pick up" first, then

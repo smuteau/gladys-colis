@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { LANGUAGES } from '../src/config.js';
 import {
   CONNECTION,
+  DEVICE_NAMES,
   ERRORS,
   MESSAGES,
   NAMES,
@@ -159,6 +160,8 @@ test('the catalog description holds 10 characters at least in every language', (
 
 test('the feature names exist in every language', () => {
   assert.deepEqual(tableProblems(NAMES, 'NAMES', MAX.featureName), []);
+  assert.deepEqual(Object.keys(DEVICE_NAMES), LANGS);
+  assert.ok(Object.values(DEVICE_NAMES).every((name) => name.length > 0 && name.length <= 40));
 });
 
 test('every status has a badge (16 characters) and a phrase in every language', () => {

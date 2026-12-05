@@ -25,10 +25,10 @@
         "es": "Sus claves de API gratuitas"
       },
       "description": {
-        "en": "Enter a 17TRACK key (every carrier, detected from the number), a DHL key, or both. Then use \"Track a parcel\" and create the devices in the Discover tab. For La Poste, prefer the La Poste integration. Not affiliated with the carriers or 17TRACK.",
-        "fr": "Saisissez une clé 17TRACK (tous transporteurs, détectés d'après le numéro), une clé DHL, ou les deux. Utilisez ensuite « Suivre un colis » et créez les appareils dans l'onglet Découverte. Pour La Poste, préférez l'intégration La Poste. Sans lien avec les transporteurs ni 17TRACK.",
-        "de": "Gib einen 17TRACK-Schlüssel (alle Zusteller, an der Nummer erkannt), einen DHL-Schlüssel oder beide ein. Nutze dann „Sendung verfolgen“ und lege die Geräte im Tab „Entdecken“ an. Für La Poste nimm die La-Poste-Integration. Keine Verbindung zu den Zustellern oder 17TRACK.",
-        "es": "Introduzca una clave de 17TRACK (todos los transportistas, detectados por el número), una de DHL o ambas. Use después «Seguir un paquete» y cree los dispositivos en la pestaña Descubrir. Para La Poste, use la integración La Poste. Sin relación con los transportistas ni con 17TRACK."
+        "en": "Enter a 17TRACK key (every carrier, detected from the number), a DHL key, or both. Then add your parcels with the \"My parcels\" widget and create the \"Parcels\" device in the Discover tab. For La Poste, prefer the La Poste integration. Not affiliated with the carriers or 17TRACK.",
+        "fr": "Saisissez une clé 17TRACK (tous transporteurs, détectés d'après le numéro), une clé DHL, ou les deux. Ajoutez vos colis avec le widget « Mes colis » et créez l'appareil « Colis » dans Découverte. Pour La Poste, préférez l'intégration La Poste. Sans lien avec les transporteurs ni 17TRACK.",
+        "de": "Gib einen 17TRACK-Schlüssel (alle Zusteller, an der Nummer erkannt), einen DHL-Schlüssel oder beide ein. Füge Sendungen im Widget „Meine Sendungen“ hinzu und lege das Gerät „Sendungen“ unter „Entdecken“ an. Für La Poste nimm die La-Poste-Integration. Keine Verbindung zu den Zustellern oder 17TRACK.",
+        "es": "Introduzca una clave de 17TRACK (todos los transportistas, detectados por el número), una de DHL o ambas. Añada sus paquetes con el widget «Mis paquetes» y cree el dispositivo «Paquetes» en Descubrir. Para La Poste, use la integración La Poste. Sin relación con los transportistas ni con 17TRACK."
       },
       "links": [
         {
@@ -171,10 +171,10 @@
         "es": "Idioma"
       },
       "description": {
-        "en": "Language of the statuses, of the feature names of the new devices and of the messages. The carriers' texts stay as they send them.",
-        "fr": "Langue des statuts, des noms de fonctionnalités des nouveaux appareils et des messages. Les textes des transporteurs restent tels qu'ils les envoient.",
-        "de": "Sprache der Status, der Funktionsnamen neuer Geräte und der Meldungen. Die Texte der Zusteller bleiben, wie sie sie senden.",
-        "es": "Idioma de los estados, de los nombres de las funciones de los nuevos dispositivos y de los mensajes. Los textos de los transportistas se quedan como los envían."
+        "en": "Language of the statuses, of the names of the \"Parcels\" device and its counters (at its creation) and of the messages. The carriers' texts stay as they send them.",
+        "fr": "Langue des statuts, des noms de l'appareil « Colis » et de ses compteurs (à sa création) et des messages. Les textes des transporteurs restent tels qu'ils les envoient.",
+        "de": "Sprache der Status, der Namen des Geräts „Sendungen“ und seiner Zähler (beim Anlegen) und der Meldungen. Die Texte der Zusteller bleiben, wie sie sie senden.",
+        "es": "Idioma de los estados, de los nombres del dispositivo «Paquetes» y de sus contadores (al crearlo) y de los mensajes. Los textos de los transportistas se quedan como los envían."
       },
       "options": [
         {
@@ -284,10 +284,10 @@
         "es": "Dejar de seguir un paquete"
       },
       "description": {
-        "en": "Stops tracking a parcel, before it is archived by itself. Its device stays in Gladys: delete it there.",
-        "fr": "Arrête de suivre un colis, avant qu'il ne soit archivé tout seul. Son appareil reste dans Gladys : supprimez-le là.",
-        "de": "Beendet die Verfolgung einer Sendung, bevor sie von selbst archiviert wird. Das Gerät bleibt in Gladys: Lösche es dort.",
-        "es": "Deja de seguir un paquete antes de que se archive solo. Su dispositivo sigue en Gladys: elimínelo allí."
+        "en": "Stops tracking a parcel, before it is archived by itself.",
+        "fr": "Arrête de suivre un colis, avant qu'il ne soit archivé tout seul.",
+        "de": "Beendet die Verfolgung einer Sendung, bevor sie von selbst archiviert wird.",
+        "es": "Deja de seguir un paquete antes de que se archive solo."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -336,19 +336,6 @@
         "de": "Der Fahrer hat die Sendung für die heutige Tour.",
         "es": "El repartidor lleva el paquete en su ruta de hoy."
       },
-      "fields": [
-        {
-          "key": "parcel",
-          "type": "select",
-          "source": "devices",
-          "label": {
-            "en": "Parcel (any if empty)",
-            "fr": "Colis (tous si vide)",
-            "de": "Sendung (alle, wenn leer)",
-            "es": "Paquete (todos si está vacío)"
-          }
-        }
-      ],
       "variables": [
         {
           "key": "name",
@@ -436,19 +423,6 @@
         "de": "Der Zusteller meldet die Sendung als zugestellt (nicht bei einer beim Hinzufügen schon zugestellten).",
         "es": "El transportista indica el paquete entregado (no para uno ya entregado al añadirlo)."
       },
-      "fields": [
-        {
-          "key": "parcel",
-          "type": "select",
-          "source": "devices",
-          "label": {
-            "en": "Parcel (any if empty)",
-            "fr": "Colis (tous si vide)",
-            "de": "Sendung (alle, wenn leer)",
-            "es": "Paquete (todos si está vacío)"
-          }
-        }
-      ],
       "variables": [
         {
           "key": "name",
@@ -537,17 +511,6 @@
         "es": "El paquete espera en un punto de recogida o un casillero, o tiene un problema: entrega fallida, aduana, retraso, devolución."
       },
       "fields": [
-        {
-          "key": "parcel",
-          "type": "select",
-          "source": "devices",
-          "label": {
-            "en": "Parcel (any if empty)",
-            "fr": "Colis (tous si vide)",
-            "de": "Sendung (alle, wenn leer)",
-            "es": "Paquete (todos si está vacío)"
-          }
-        },
         {
           "key": "reason",
           "type": "multi_select",
