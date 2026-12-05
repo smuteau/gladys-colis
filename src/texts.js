@@ -11,12 +11,12 @@
 /** The entry of `table` for `language`, English when unknown. */
 export const pick = (table, language) => table[language] ?? table.en;
 
-// Name of the "Parcels" device and of its counters, frozen at creation in Gladys.
+// Name of the "Parcel tracking" device and of its counters, frozen at creation in Gladys.
 export const DEVICE_NAMES = {
-  en: 'Parcels',
-  fr: 'Colis',
-  de: 'Sendungen',
-  es: 'Paquetes',
+  en: 'Parcel tracking',
+  fr: 'Suivi des colis',
+  de: 'Sendungsverfolgung',
+  es: 'Seguimiento de paquetes',
 };
 
 export const NAMES = {

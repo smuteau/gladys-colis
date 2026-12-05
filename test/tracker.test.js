@@ -311,7 +311,7 @@ test('the states refresh on the container timer, without onPoll', async (t) => {
   assert.equal(onPoll.mock.callCount(), 0, 'Gladys never polled');
 });
 
-test('the "Parcels" device gets its four counters at once, then only the changes', async (t) => {
+test('the "Parcel tracking" device gets its four counters at once, then only the changes', async (t) => {
   const w = await world(t, { config: { language: 'en' } });
   await track(w, NUMBERS.dhlTransit, 'Book');
   await track(w, NUMBERS.awaitingPickup, 'Lamp');
@@ -349,7 +349,7 @@ test('an unchanged state is published again after 12 hours (heartbeat)', async (
   assert.equal(count(), 2);
 });
 
-test('no state is sent before the "Parcels" device is created', async (t) => {
+test('no state is sent before the "Parcel tracking" device is created', async (t) => {
   const w = await world(t);
   await track(w, NUMBERS.dhlTransit);
   assert.deepEqual(w.fake.states, []);
@@ -478,7 +478,7 @@ test('the language of the configuration names the device and its counters', asyn
   const w = await world(t, { config: { language: 'de' } });
   await track(w, NUMBERS.dhlTransit);
   const device = w.fake.discoveredDevices[0];
-  assert.equal(device.name, 'Sendungen');
+  assert.equal(device.name, 'Sendungsverfolgung');
   assert.deepEqual(
     device.features.map((f) => f.name),
     ['Unterwegs', 'In Zustellung', 'Abholbereit', 'Probleme'],

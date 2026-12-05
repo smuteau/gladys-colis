@@ -209,7 +209,7 @@ test('trigger filters: no secret, optional (a wildcard by default), no device fi
     for (const entry of trigger.fields ?? []) {
       assert.ok(['string', 'number', 'select', 'multi_select'].includes(entry.type), entry.key);
       assert.notEqual(entry.required, true, `${trigger.key}.${entry.key}`);
-      // One "Parcels" device, no device per parcel: nothing to pick there.
+      // One "Parcel tracking" device, no device per parcel: nothing to pick there.
       assert.notEqual(entry.source, 'devices', `${trigger.key}.${entry.key}`);
     }
   }

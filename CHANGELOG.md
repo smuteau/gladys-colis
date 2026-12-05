@@ -13,7 +13,7 @@ the notes of the version's GitHub Release.
 ### Added
 
 - "Add" button on the "My parcels" widget: tracking number, delivery postal code, carrier (local carriers
-  first: Vinted Go, Relais Colis, Colis Privé, Mondial Relay, Chronopost, Colissimo, Asendia, TNT; then GLS, DPD,
+  first: Vinted Go, Relais Colis, Colis Privé, Mondial Relay, Chronopost, Colissimo, Asendia, TNT, Geodis; then GLS, DPD,
   DHL Paket, Hermes, Bpost, Correos; then Amazon, UPS, FedEx, DHL Express) and name. The postal code and carrier are sent to 17TRACK, which needs them for Mondial Relay. A number
   17TRACK already knew gets the chosen carrier too.
 - "Edit" button on the widget: choose a parcel, then change its postal code, carrier or name in a form
@@ -27,7 +27,7 @@ the notes of the version's GitHub Release.
 
 ### Changed
 
-- One "Parcels" device (« Colis ») with four counters (on the way, out for delivery, to pick up, problems)
+- One "Parcel tracking" device (« Suivi des colis ») with four counters (on the way, out for delivery, to pick up, problems)
   replaces the device per parcel: nothing to delete by hand any more. The devices of earlier versions stay in
   Gladys without new states: delete them from the Devices page.
 - The scene triggers lose their "Parcel" filter (it listed the devices of the parcels): a scene that used it

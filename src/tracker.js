@@ -738,7 +738,7 @@ export class Tracker {
 
   // --- Gladys ----------------------------------------------------------------
 
-  /** The "Parcels" device, the same whatever the parcels: published at start. */
+  /** The "Parcel tracking" device, the same whatever the parcels: published at start. */
   async publishDevices() {
     try {
       await this.gladys.publishDiscoveredDevices([buildDevice(this.gladys, this.config.language)]);
@@ -751,7 +751,7 @@ export class Tracker {
     return new Set((this.gladys.devices ?? []).map((device) => device.external_id));
   }
 
-  /** The four counters of the "Parcels" device. */
+  /** The four counters of the "Parcel tracking" device. */
   summaryStates() {
     const ids = deviceIds(this.gladys);
     return Object.entries(this.counts()).map(([key, state]) => ({

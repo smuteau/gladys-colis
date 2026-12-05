@@ -1,6 +1,6 @@
 // -----------------------------------------------------------------------------
 // Conformity with the Gladys core, on the devices the integration discovers
-// (one "Parcels" device, whatever the parcels), with parcels from every
+// (one "Parcel tracking" device, whatever the parcels), with parcels from every
 // fixture of both sources (17TRACK and DHL), in every feature-name language.
 //
 // The table (test/fixtures/gladys-feature-table.json) is extracted from the
@@ -29,7 +29,7 @@ for (const language of LANGUAGES) {
     }
     await world.fake.scanRequest();
     const devices = world.fake.discoveredDevices;
-    assert.equal(devices.length, 1, 'one "Parcels" device, never one per parcel');
+    assert.equal(devices.length, 1, 'one "Parcel tracking" device, never one per parcel');
     assert.equal(devices[0].features.length, 4);
 
     const deviceIds = new Set();

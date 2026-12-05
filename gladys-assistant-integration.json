@@ -25,10 +25,10 @@
         "es": "Sus claves de API gratuitas"
       },
       "description": {
-        "en": "Enter a 17TRACK key (every carrier, detected from the number), a DHL key, or both. Then add your parcels with the \"My parcels\" widget and create the \"Parcels\" device in the Discover tab. For La Poste, prefer the La Poste integration. Not affiliated with the carriers or 17TRACK.",
-        "fr": "Saisissez une clé 17TRACK (tous transporteurs, détectés d'après le numéro), une clé DHL, ou les deux. Ajoutez vos colis avec le widget « Mes colis » et créez l'appareil « Colis » dans Découverte. Pour La Poste, préférez l'intégration La Poste. Sans lien avec les transporteurs ni 17TRACK.",
-        "de": "Gib einen 17TRACK-Schlüssel (alle Zusteller, an der Nummer erkannt), einen DHL-Schlüssel oder beide ein. Füge Sendungen im Widget „Meine Sendungen“ hinzu und lege das Gerät „Sendungen“ unter „Entdecken“ an. Für La Poste nimm die La-Poste-Integration. Keine Verbindung zu den Zustellern oder 17TRACK.",
-        "es": "Introduzca una clave de 17TRACK (todos los transportistas, detectados por el número), una de DHL o ambas. Añada sus paquetes con el widget «Mis paquetes» y cree el dispositivo «Paquetes» en Descubrir. Para La Poste, use la integración La Poste. Sin relación con los transportistas ni con 17TRACK."
+        "en": "Enter a 17TRACK key (every carrier, detected from the number), a DHL key, or both. Then add your parcels with the \"My parcels\" widget and create the \"Parcel tracking\" device in the Discover tab. For La Poste, prefer the La Poste integration. Not affiliated with the carriers or 17TRACK.",
+        "fr": "Saisissez une clé 17TRACK (tous transporteurs, détectés d'après le numéro), une clé DHL, ou les deux. Ajoutez vos colis avec le widget « Mes colis » et créez l'appareil « Suivi des colis » dans Découverte. Pour La Poste, préférez l'intégration La Poste. Sans lien avec les transporteurs ni 17TRACK.",
+        "de": "Gib einen 17TRACK-Schlüssel (alle Zusteller, an der Nummer erkannt), einen DHL-Schlüssel oder beide ein. Füge Sendungen in „Meine Sendungen“ hinzu und lege das Gerät „Sendungsverfolgung“ in „Entdecken“ an. Für La Poste nimm die La-Poste-Integration. Keine Verbindung zu den Zustellern oder 17TRACK.",
+        "es": "Introduzca una clave de 17TRACK (todos los transportistas, detectados por el número), una de DHL o ambas. Añada paquetes con «Mis paquetes» y cree el dispositivo «Seguimiento de paquetes» en Descubrir. Para La Poste, use la integración La Poste. Sin relación con los transportistas ni con 17TRACK."
       },
       "links": [
         {
@@ -171,10 +171,10 @@
         "es": "Idioma"
       },
       "description": {
-        "en": "Language of the statuses, of the names of the \"Parcels\" device and its counters (at its creation) and of the messages. The carriers' texts stay as they send them.",
-        "fr": "Langue des statuts, des noms de l'appareil « Colis » et de ses compteurs (à sa création) et des messages. Les textes des transporteurs restent tels qu'ils les envoient.",
-        "de": "Sprache der Status, der Namen des Geräts „Sendungen“ und seiner Zähler (beim Anlegen) und der Meldungen. Die Texte der Zusteller bleiben, wie sie sie senden.",
-        "es": "Idioma de los estados, de los nombres del dispositivo «Paquetes» y de sus contadores (al crearlo) y de los mensajes. Los textos de los transportistas se quedan como los envían."
+        "en": "Language of the statuses, of the names of the \"Parcel tracking\" device and its counters (at its creation) and of the messages. The carriers' texts stay as they send them.",
+        "fr": "Langue des statuts, des noms de l'appareil « Suivi des colis » et de ses compteurs (à sa création) et des messages. Les textes des transporteurs restent tels qu'ils les envoient.",
+        "de": "Sprache der Status, der Namen des Geräts „Sendungsverfolgung“ und seiner Zähler (beim Anlegen) und der Meldungen. Die Texte der Zusteller bleiben, wie sie sie senden.",
+        "es": "Idioma de los estados, de los nombres del dispositivo «Seguimiento de paquetes» y de sus contadores (al crearlo) y de los mensajes. Los textos de los transportistas se quedan como los envían."
       },
       "options": [
         {

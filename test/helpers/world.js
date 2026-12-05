@@ -280,8 +280,7 @@ export async function createWorld({
 export const track = (world, number, name) =>
   world.fake.action('track_parcel', name === undefined ? { number } : { number, name });
 
-/** The discovered device of a parcel. */
-/** Create the "Parcels" device in Gladys, as the user would from the Discover tab. */
+/** Create the "Parcel tracking" device in Gladys, as the user would from the Discover tab. */
 export async function createDevice(world) {
   const [device] = world.fake.discoveredDevices;
   await world.fake.deviceCreated(device);

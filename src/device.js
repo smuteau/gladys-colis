@@ -1,5 +1,5 @@
 // -----------------------------------------------------------------------------
-// One Gladys device, "Parcels", with four counters of the tracked parcels: on
+// One Gladys device, "Parcel tracking", with four counters of the tracked parcels: on
 // the way, out for delivery, to pick up, with a problem. What scenes use, and
 // never anything to delete by hand (decided with the maintainer, 2026-12-05).
 //
